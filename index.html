@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>SEL app</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SEL Lab — Alma English</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- MAIN MENU -->
+  <section id="menu" class="screen active">
+    <div class="emoji-bg" aria-hidden="true"></div>
+    <div class="menu-card solid">
+      <h1 class="title">Warm-up</h1>
+      <h2 class="subtitle">SEL Lab — Classroom Mini-Games</h2>
+      <p class="byline">Created by <strong>Maria Khachatryan</strong></p>
+
+      <div class="menu-tiles">
+        <button class="tile-btn" data-target="wYRE">
+          <div class="tile-emoji" aria-hidden="true">🤝</div>
+          <div class="tile-title">Would You Rather-SEL</div>
+          <div class="tile-sub">Make a choice & justify</div>
+        </button>
+
+        <button class="tile-btn" data-target="emotion">
+          <div class="tile-emoji" aria-hidden="true">🎛️</div>
+          <div class="tile-title">Emotion Spinner</div>
+          <div class="tile-sub">Name, act, and share</div>
+        </button>
+
+        <button class="tile-btn" data-target="pcm">
+          <div class="tile-emoji" aria-hidden="true">🧩</div>
+          <div class="tile-title">Positive Choices Match</div>
+          <div class="tile-sub">Pick the best response</div>
+        </button>
+
+        <button class="tile-btn" data-target="calm">
+          <div class="tile-emoji" aria-hidden="true">🧘</div>
+          <div class="tile-title">Calm-Down Wheel</div>
+          <div class="tile-sub">Spin coping strategies</div>
+        </button>
+      </div>
+
+      <p class="materials">
+        <a href="https://www.teacherspayteachers.com/store/alma-english" target="_blank" rel="noopener" class="btn primary">More Materials</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- WOULD YOU RATHER — SEL -->
+  <section id="wYRE" class="screen">
+    <div class="emoji-bg" aria-hidden="true"></div>
+
+    <header class="game-header">
+      <button class="btn ghost small back" data-back="menu">Back to Menu</button>
+      <h1 class="game-logo">WOULD YOU RATHER  </h1>
+      <div class="meta-right">
+        <button id="wyrListBtn" class="btn ghost small counter">1 / 15</button>
+      </div>
+    </header>
+
+    <div class="logo-gap" aria-hidden="true"></div>
+
+    <main class="board">
+      <div class="option solid" id="leftOpt">
+        <div class="emoji" id="leftEmoji" aria-hidden="true">🗣️</div>
+        <div class="text" id="leftText">Talk to someone you trust</div>
+      </div>
+
+      <div class="or">OR</div>
+
+      <div class="option solid" id="rightOpt">
+        <div class="emoji" id="rightEmoji" aria-hidden="true">🤐</div>
+        <div class="text" id="rightText">Keep your feelings inside</div>
+      </div>
+    </main>
+
+    <footer class="controls">
+      <button id="wyrNext" class="btn spin">NEXT</button>
+    </footer>
+
+    <!-- Popup list -->
+    <div id="wyrListPopup" class="popup hidden" role="dialog" aria-modal="true">
+      <div class="popup-inner">
+        <h3>All Questions</h3>
+        <ul id="wyrList" class="list"></ul>
+        <div class="popup-actions">
+          <button id="wyrCloseList" class="btn ghost">Close</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMOTION SPINNER -->
+  <section id="emotion" class="screen">
+    <div class="emoji-bg" aria-hidden="true"></div>
+
+    <header class="game-header">
+      <button class="btn ghost small back" data-back="menu">Back to Menu</button>
+      <h1 class="game-logo">EMOTION SPINNER</h1>
+      <div></div>
+    </header>
+
+    <div class="game-panel centered">
+      <button id="emoSpin" class="btn primary big">Spin</button>
+      <div class="emotion-card solid">
+        <div class="emotion-emoji" id="emoEmoji">🙂</div>
+        <div class="emotion-name" id="emoName">Emotion</div>
+      </div>
+      <div class="prompt-box solid">
+        <ol>
+          <li>Tell about a time you felt this emotion.</li>
+          <li>Act it out with your partner.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSITIVE CHOICES MATCH -->
+  <section id="pcm" class="screen">
+    <div class="emoji-bg" aria-hidden="true"></div>
+
+    <header class="game-header">
+      <button class="btn ghost small back" data-back="menu">Back to Menu</button>
+      <h1 class="game-logo">POSITIVE CHOICES MATCH</h1>
+      <div></div>
+    </header>
+
+    <main class="pcm-board">
+      <figure class="scenario solid">
+        <!-- компактная непрозрачная картинка -->
+        <div class="scenario-img-wrap compact">
+          <img id="pcmImage" alt="Scenario image" />
+        </div>
+        <figcaption id="pcmTitle">Situation…</figcaption>
+      </figure>
+
+      <div class="answers">
+        <button class="answer solid" id="ans0"><span class="a-emoji">🚫</span><span class="a-text">…</span></button>
+        <button class="answer solid" id="ans1"><span class="a-emoji">😐</span><span class="a-text">…</span></button>
+        <button class="answer solid" id="ans2"><span class="a-emoji">🙂</span><span class="a-text">…</span></button>
+        <button class="answer solid" id="ans3"><span class="a-emoji">🤝</span><span class="a-text">…</span></button>
+      </div>
+
+      <div class="pcm-controls">
+        <button id="pcmNew" class="btn primary big">New Card</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- CALM-DOWN WHEEL (color segments, no numbers) -->
+  <section id="calm" class="screen">
+    <div class="emoji-bg" aria-hidden="true"></div>
+
+    <header class="game-header">
+      <button class="btn ghost small back" data-back="menu">Back to Menu</button>
+      <h1 class="game-logo">CALM-DOWN WHEEL</h1>
+      <div></div>
+    </header>
+
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <svg id="wheel" class="wheel" viewBox="0 0 200 200" width="420" height="420" role="img" aria-label="Calm-down wheel"></svg>
+    </div>
+
+    <div class="controls">
+      <button id="calmSpin" class="btn spin">SPIN</button>
+    </div>
+    <p class="spin-hint">Spin the wheel to get a calm-down strategy</p>
+
+    <!-- Square modal -->
+    <dialog id="calmDialog" class="modal big-square">
+      <form method="dialog">
+        <div class="modal-emoji" id="calmEmoji">🖐️</div>
+        <h3 id="calmTitle">Strategy Name</h3>
+        <p id="calmHow" class="how">Steps…</p>
+        <p id="calmWhy" class="why">It creates a pause to choose a calmer response.</p>
+        <div class="modal-actions">
+          <button class="btn primary">Practice Now → OK</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
